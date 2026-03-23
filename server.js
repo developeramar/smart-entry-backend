@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
+const PORT = process.env.PORT || 5000;
 
 const authRoutes = require('./routes/authRoutes');
 const visitorRoutes = require('./routes/visitorRoutes');
@@ -14,6 +15,6 @@ app.use(bodyParser.urlencoded({ limit: '10mb', extended: true }));
 app.use('/api/visitor', visitorRoutes);
 app.use('/api/auth', authRoutes);
 
-app.listen(5000, () => {
-    console.log("Server running on http://localhost:5000");
+app.listen(PORT, () => {
+    console.log("Server running");
 });
